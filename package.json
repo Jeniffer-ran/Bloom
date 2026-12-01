@@ -1,0 +1,30 @@
+{
+  "name": "school-reference-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IT6037 project: reference articles database for school students with a single page web app",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "db:import": "node scripts/import_sample.js",
+    "db:users": "node scripts/create_users.js",
+    "db:reset": "node scripts/reset_db.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "supertest": "^7.3.2"
+  }
+}
