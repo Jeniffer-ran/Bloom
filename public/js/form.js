@@ -103,6 +103,30 @@ async function renderForm(view, article) {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const errors = {};
+
+if (!subject.value) {
+  errors.subjectId = 'Please select a subject.';
+}
+
+if (!type.value) {
+  errors.typeId = 'Please select an article type.';
+}
+
+if (!title.value.trim()) {
+  errors.title = 'Please enter an article title.';
+}
+
+if (about.value.trim().length < 20) {
+  errors.about = 'Please enter at least 20 characters.';
+}
+
+showErrors(form, errors);
+
+if (Object.keys(errors).length > 0) {
+  toast('Please correct the highlighted fields.', 'error');
+  return;
+}
     const body = {
       subjectId: subject.value,
       typeId: type.value,
