@@ -68,6 +68,10 @@ addRoute('', async (view, { params }) => {
   const heading = subject ? subject.name : 'All articles';
   document.title = `${heading} | School Reference Library`;
 
+  // Same subject without the type, so an empty filter is one click to get out of.
+  const clearType = new URLSearchParams();
+  if (subjectId) clearType.set('subject', subjectId);
+
   view.replaceChildren(
     el('div', { class: 'layout' },
       el('nav', { class: 'sidebar', 'aria-label': 'Subjects' },
@@ -85,7 +89,8 @@ addRoute('', async (view, { params }) => {
         ),
         articles.length
           ? el('div', { class: 'cards' }, articles.map(articleCard))
-          : el('p', { class: 'notice' }, 'No articles match this filter yet.'),
+          : el('p', { class: 'notice' }, 'No articles match this filter yet. ',
+            typeId ? el('a', { href: `#/?${clearType}` }, 'Show all types') : null),
       ),
     ),
   );
