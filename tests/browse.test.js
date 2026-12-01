@@ -51,6 +51,21 @@ test('filter by subject and type together', async () => {
   assert.deepEqual(res.body.articles.map((a) => a.title).sort(), ['Bill Gates', 'Steve Jobs']);
 });
 
+test('filter by type only', async () => {
+  const types = (await student.get('/api/types')).body.types;
+  const biography = types.find((t) => t.name === 'Biography').id;
+  const res = await student.get(`/api/articles?type=${biography}`).expect(200);
+  assert.equal(res.body.articles.length, 5);
+  assert.deepEqual([...new Set(res.body.articles.map((a) => a.subject))].sort(), ['Arts', 'Mathematics', 'Technology']);
+});
+
+test('a subject with none of that type gives an empty list', async () => {
+  const types = (await student.get('/api/types')).body.types;
+  const painting = types.find((t) => t.name === 'Painting').id;
+  const res = await student.get(`/api/articles?subject=${await subjectId('Mathematics')}&type=${painting}`).expect(200);
+  assert.deepEqual(res.body.articles, []);
+});
+
 test('list rows carry a short summary, not the whole text', async () => {
   const res = await student.get('/api/articles');
   for (const article of res.body.articles) assert.ok(article.summary.length <= 160);
