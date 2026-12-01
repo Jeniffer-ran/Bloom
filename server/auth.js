@@ -8,7 +8,6 @@ const COOKIE = "sr_token";
 const TOKEN_HOURS = 2;
 const SECRET = process.env.JWT_SECRET;
 // Shared cookie settings for login and logout.
-// Authentication cookie settings.
 // The cookie expires after the same period as the JWT.
 const cookieOptions = {
   httpOnly: true,
