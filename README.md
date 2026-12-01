@@ -48,7 +48,7 @@ These are test accounts for marking only. The database stores bcrypt hashes, not
 npm test
 ```
 
-The tests rebuild the database first, so do not point `.env` at data you want to keep. There are 58 tests across six files, one per user story group:
+The tests rebuild the database first, so do not point `.env` at data you want to keep. There are 60 tests across six files, one per user story group:
 
 | File                           | Covers                                                                 | Owner       |
 | ------------------------------ | ---------------------------------------------------------------------- | ----------- |
