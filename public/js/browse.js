@@ -65,6 +65,12 @@ addRoute('', async (view, { params }) => {
   state.types.map((t) => el('option', { value: t.id, selected: String(t.id) === typeId }, t.name)));
 
   const subject = state.subjects.find((s) => String(s.id) === subjectId);
+  const heading = subject ? subject.name : 'All articles';
+  document.title = `${heading} | School Reference Library`;
+
+  // Same subject without the type, so an empty filter is one click to get out of.
+  const clearType = new URLSearchParams();
+  if (subjectId) clearType.set('subject', subjectId);
 
   view.replaceChildren(
     el('div', { class: 'layout' },
@@ -77,13 +83,14 @@ addRoute('', async (view, { params }) => {
       ),
       el('section', { 'aria-live': 'polite' },
         el('div', { class: 'toolbar' },
-          el('h1', {}, subject ? subject.name : 'All articles'),
+          el('h1', {}, heading, ' ', el('span', { class: 'count' }, `(${articles.length})`)),
           el('div', {}, el('label', { for: 'type-filter', class: 'hint' }, 'Article type'), typeSelect),
           toolbarActions.map((make) => make()),
         ),
         articles.length
           ? el('div', { class: 'cards' }, articles.map(articleCard))
-          : el('p', { class: 'notice' }, 'No articles match this filter yet.'),
+          : el('p', { class: 'notice' }, 'No articles match this filter yet. ',
+            typeId ? el('a', { href: `#/?${clearType}` }, 'Show all types') : null),
       ),
     ),
   );
