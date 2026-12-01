@@ -65,6 +65,8 @@ addRoute('', async (view, { params }) => {
   state.types.map((t) => el('option', { value: t.id, selected: String(t.id) === typeId }, t.name)));
 
   const subject = state.subjects.find((s) => String(s.id) === subjectId);
+  const heading = subject ? subject.name : 'All articles';
+  document.title = `${heading} | School Reference Library`;
 
   view.replaceChildren(
     el('div', { class: 'layout' },
@@ -77,7 +79,7 @@ addRoute('', async (view, { params }) => {
       ),
       el('section', { 'aria-live': 'polite' },
         el('div', { class: 'toolbar' },
-          el('h1', {}, subject ? subject.name : 'All articles'),
+          el('h1', {}, heading, ' ', el('span', { class: 'count' }, `(${articles.length})`)),
           el('div', {}, el('label', { for: 'type-filter', class: 'hint' }, 'Article type'), typeSelect),
           toolbarActions.map((make) => make()),
         ),
