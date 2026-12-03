@@ -1,6 +1,6 @@
 # School Reference Library
 
-IT6037 Data Access and Management project, team [Team Name]: Himani, Jyoti, Ran, Varinderjit.
+IT6037 Data Access and Management project, Team Bloom: Himani Thapa Magar, Jyoti Singh, Ran Tominaga and Varinderjit Singh.
 
 A MySQL database of reference articles for school students in three subjects (Arts, Mathematics, Technology), with a single page web app on top. Articles can be biographies, artworks, theorems, algorithms or technologies, and each type keeps its own extra facts.
 
@@ -87,6 +87,7 @@ tests/                node:test + supertest
 ## API
 
 All routes need a login except `POST /api/auth/login`.
+All routes require authentication except POST /api/auth/login and POST /api/auth/logout.
 
 | Method | Path                            | Who          | Purpose                         |
 | ------ | ------------------------------- | ------------ | ------------------------------- |
